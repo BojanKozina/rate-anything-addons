@@ -1,0 +1,13 @@
+{
+  "id": "board-games",
+  "name": "Board games",
+  "about": "Type in the games on your shelf and rate them after a night of playing.",
+  "icon": "dice",
+  "color": "#3fb68b",
+  "statuses": ["Want to play", "Played", "Own it"],
+  "manual": true,
+  "fields": ["Designer", "Players", "Playing time", "Year"],
+  "credits": "Nothing here comes from anywhere else: you type the games in yourself.",
+  "privacy": "This add-on has no script and contacts no website.",
+  "contact": "https://github.com/BojanKozina/rate-anything-addons/issues"
+}

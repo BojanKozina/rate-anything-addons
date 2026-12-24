@@ -1,0 +1,13 @@
+{
+  "id": "cars",
+  "name": "Cars",
+  "about": "Models and their generations, from Wikipedia.",
+  "icon": "car",
+  "shape": "wide",
+  "color": "#4f7fa8",
+  "statuses": ["Dream car", "Spotted", "Driven", "Owned"],
+  "hosts": ["en.wikipedia.org", "thumb.wikimedia.org", "upload.wikimedia.org"],
+  "credits": "Text and details come from Wikipedia, written by its contributors and shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Photos come from Wikimedia Commons; each car's page names the photographer and the licence.",
+  "privacy": "Your searches go to Wikipedia, and photos load from Wikimedia. The author of this add-on receives nothing. Wikimedia's own policy: https://foundation.wikimedia.org/wiki/Policy:Privacy_policy",
+  "contact": "https://github.com/BojanKozina/rate-anything-addons/issues"
+}

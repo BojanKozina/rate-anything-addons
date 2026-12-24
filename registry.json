@@ -1,0 +1,9 @@
+{
+  "addons": [
+    { "id": "bestiary", "path": "addons/bestiary" },
+    { "id": "board-games", "path": "addons/board-games" },
+    { "id": "cars", "path": "addons/cars" },
+    { "id": "yugioh", "path": "addons/yugioh" }
+  ],
+  "blocked": []
+}
