@@ -72,7 +72,7 @@ Everything in an add-on can be read by anyone, so a key can't go in it. Put a sm
 
 ## Share it
 
-**With a link:** put the two files in a GitHub repo. Anyone can paste its address under Add-ons, "Install from a link". They get the version that is there at that moment, and a warning that nobody checked it.
+**With a link:** put the two files in a GitHub repo. Anyone can paste its address under Add-ons, "Install another one", or choose the two files there. They get the version that is there at that moment, and a warning that nobody checked it.
 
 **On the list:** open a pull request that adds one line to `registry.json`:
 
