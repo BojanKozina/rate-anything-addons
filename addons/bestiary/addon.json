@@ -6,10 +6,10 @@
   "shape": "square",
   "color": "#c0453b",
   "statuses": ["Want to run", "Used in session", "Defeated"],
-  "hosts": ["www.dnd5eapi.co"],
+  "hosts": ["www.dnd5eapi.co", "thumb.wikimedia.org"],
   "manual": true,
   "fields": ["Challenge rating", "Type", "Size", "Hit points", "Armor class"],
-  "credits": "Monsters and pictures come from the D&D 5e API (dnd5eapi.co), an open-source project.\n\nThis work includes material taken from the System Reference Document 5.1 (\"SRD 5.1\") by Wizards of the Coast LLC, available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License: https://creativecommons.org/licenses/by/4.0/legalcode.\n\nNot affiliated with or endorsed by Wizards of the Coast.",
-  "privacy": "The names you search for are matched on your computer. Opening a monster asks dnd5eapi.co for it. The author of this add-on receives nothing.",
+  "credits": "Monsters come from the D&D 5e API (dnd5eapi.co), an open-source project. Pictures are old public-domain drawings from Wikimedia Commons, matched by hand; each page says where its drawing comes from. Monsters without a fitting one have no picture.\n\nThis work includes material taken from the System Reference Document 5.1 (\"SRD 5.1\") by Wizards of the Coast LLC, available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License: https://creativecommons.org/licenses/by/4.0/legalcode.\n\nNot affiliated with or endorsed by Wizards of the Coast.",
+  "privacy": "The names you search for are matched on your computer. Searching and opening a monster ask dnd5eapi.co for its details, and the pictures load from Wikimedia. The author of this add-on receives nothing.",
   "contact": "https://github.com/BojanKozina/rate-anything-addons/issues"
 }

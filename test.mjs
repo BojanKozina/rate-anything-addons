@@ -26,6 +26,31 @@ for (const { id, path } of JSON.parse(await readFile(here('registry.json'))).add
   check(page.title && page.facts.filter(f => f.value).length > 3, 'the page is too empty');
   check([page.picture, ...hits.map(h => h.picture)].filter(Boolean).every(listed), 'a picture is not from hosts');
   console.log(id, '-', hits.length, 'found, first:', page.title);
+  if (id === 'bestiary') await drawings(own, getJson);
   if (process.argv.includes('-v')) console.log(JSON.stringify(page, null, 1).slice(0, 3500));
 }
 process.exit(bad ? 1 : 0);
+
+/** Every drawing in the bestiary belongs to a real monster and still exists. */
+async function drawings(own, getJson) {
+  const code = await readFile(here('addons/bestiary/addon.js'), 'utf8');
+  const named = [...code.matchAll(/^    "([a-z -]+)": "/gm)].flatMap(m => m[1].split(' '));
+  const real = (await getJson('https://www.dnd5eapi.co/api/2014/monsters')).results.map(m => m.index);
+  for (const n of named) check(real.includes(n) || real.includes(`adult-${n}`), `there is no monster ${n}`);
+  check(new Set(named).size === named.length, 'a monster has two drawings');
+  // every monster's name has one of these letters
+  const hits = new Map();
+  for (const l of 'aeiouy') for (const h of await own.search(l)) hits.set(h.id, h.picture);
+  const urls = [...new Set([...hits.values()].filter(Boolean))];
+  for (const u of urls) {
+    let r;
+    for (let i = 0; i < 4; i++) {
+      r = await fetch(u, { method: 'HEAD', headers: { 'User-Agent': 'rateanything-addons-test' } });
+      if (r.status !== 429) break;
+      await new Promise(ok => setTimeout(ok, 1000 * Math.min(Number(r.headers.get('retry-after')) || 10, 60)));
+    }
+    check(r.ok && r.headers.get('content-type')?.startsWith('image/'), `no picture at ${u} (${r.status})`);
+    await new Promise(ok => setTimeout(ok, 150));
+  }
+  console.log('  drawings:', [...hits.values()].filter(Boolean).length, 'of', real.length, 'monsters,', urls.length, 'files');
+}
