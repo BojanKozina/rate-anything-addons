@@ -93,6 +93,15 @@ Everything in an add-on can be read by anyone, so a key can't go in it. Put a sm
 2. In the app: Settings, Add-ons, turn on "I make add-ons".
 3. Load `http://localhost:4173/starter`, or the folder yours is in. After a change, press Reload on its page.
 
+No Node.js? Go to Add-ons, "Install another one", "From files", and choose your `addon.json` and `addon.js`. After a change, choose them again.
+
+When something doesn't work:
+
+- **The app names a line:** that is the line in your own file.
+- **It can't reach its website:** open the address in a browser. If it works there, the website probably doesn't allow calls from other pages (CORS).
+- **Something is missing from the page:** it had the wrong shape, or a picture's website isn't in `hosts`. The app leaves out what it can't read. Lists are the usual one: `lists` is a list of `{ title, rows }`, and `rows` is a list too.
+- **You need to look inside:** `return { title: JSON.stringify(x).slice(0, 200) }` in `open` shows you what the website sent.
+
 When a setting is wrong or misspelled, the app says which one as you load it. For everyone else it skips settings it doesn't know, so an older app still opens an add-on that uses newer ones.
 
 ## Share it
