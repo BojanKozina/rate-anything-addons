@@ -34,7 +34,7 @@ The app does the rest: the pages, stars, statuses, notes, favourites, backup, an
 | `backdrop` | | What moves behind the page, in your colour: `silk` (default), `waves`, `lines` or `rings`. |
 | `credits` | | Where your data comes from. Most APIs require this. |
 | `privacy` | | What the websites you use, and you, get to see. |
-| `contact` | | An `https` link where people can reach you. |
+| `contact` | | An email address or an `https` link where people can reach you. Everyone can see it, so don't use a private address. |
 
 ### `addon.js`
 
