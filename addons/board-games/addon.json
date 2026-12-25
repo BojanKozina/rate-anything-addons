@@ -11,6 +11,7 @@
   "starters": ["Catan", "Ticket to Ride", "Carcassonne", "Pandemic", "Azul"],
   "countBy": "Players",
   "backdrop": "waves",
+  "showcase": ["pictures/dice.webp", "pictures/pawns.webp", "pictures/hexes.webp", "pictures/cards.webp", "pictures/hourglass.webp", "pictures/checkers.webp", "pictures/track.webp", "pictures/counters.webp"],
   "credits": "Nothing here comes from anywhere else: you type the games in yourself.",
   "privacy": "This add-on has no script and contacts no website.",
   "contact": "rateanything@bojankozina.dev"

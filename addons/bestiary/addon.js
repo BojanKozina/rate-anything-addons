@@ -124,8 +124,14 @@ const GROUPS = {
 };
 
 const PICTURES = 'https://raw.githubusercontent.com/BojanKozina/rate-anything-addons/main/addons/bestiary/pictures';
-/** Every monster wears the card of its group. */
+/** These have a card of their own; every other monster wears the card of its group. */
+const FAMOUS = `aboleth air-elemental animated-armor balor basilisk bugbear bulette centaur chimera cockatrice djinni drider
+  drow earth-elemental efreeti fire-giant frost-giant gargoyle gnoll goblin gynosphinx harpy hell-hound imp
+  iron-golem kobold kraken lich lizardfolk manticore medusa merfolk mummy night-hag ogre orc owlbear pegasus
+  pit-fiend purple-worm rakshasa rust-monster satyr skeleton storm-giant tarrasque troll unicorn water-elemental
+  zombie`.split(/\s+/);
 const cards = new Map(Object.entries(GROUPS).flatMap(([name, ids]) => ids.split(' ').map(id => [id, `${PICTURES}/${name.toLowerCase().replace(/ /g, '-')}.webp`])));
+FAMOUS.forEach(id => cards.set(id, `${PICTURES}/${id}.webp`));
 const card = id => cards.get(id) ?? null;
 
 rateAnything({ search, open });

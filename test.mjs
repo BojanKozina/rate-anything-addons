@@ -10,6 +10,7 @@ for (const { id, path } of [...JSON.parse(await readFile(here('registry.json')))
   if (process.argv[2] && !process.argv[2].startsWith('-') && process.argv[2] !== id) continue;
   const addon = JSON.parse(await readFile(here(`${path}/addon.json`)));
   check(addon.id === id, 'the id differs from the list');
+  for (const p of addon.showcase ?? []) await (p.startsWith('https:') ? exists(p) : readFile(here(`${path}/${p}`)).catch(() => check(false, `${p} in the showcase is not there`)));
   if (!addon.hosts?.length) { console.log(id, 'has no script'); continue; }
   let own;
   const listed = u => addon.hosts.includes(new URL(u).hostname);
@@ -51,17 +52,22 @@ for (const { id, path } of [...JSON.parse(await readFile(here('registry.json')))
 }
 process.exit(bad ? 1 : 0);
 
-/** Every monster is in one group, and shows that group's card. */
+/** Every monster is in one group, and shows that group's card or one of its own. */
 async function cards(own, getJson, doors) {
   const real = (await getJson('https://www.dnd5eapi.co/api/2014/monsters')).results.map(m => m.index);
   const grouped = [];
+  let famous = 0;
   for (const d of doors) {
     const inside = await own.search(d.name);
-    check(inside.every(h => h.picture === d.picture), `${d.name} shows another picture than its monsters`);
+    for (const h of inside.filter(h => h.picture !== d.picture)) {
+      check(h.picture?.endsWith(`/${h.id}.webp`), `${h.id} shows another monster's card`);
+      await exists(h.picture);
+      famous++;
+    }
     grouped.push(...inside.map(h => h.id));
   }
   check(grouped.length === real.length && real.every(m => grouped.includes(m)), 'a monster is in no group, or in two');
-  console.log('  monsters:', real.length, 'in', doors.length, 'groups');
+  console.log('  monsters:', real.length, 'in', doors.length, 'groups,', famous, 'with a card of their own');
 }
 
 /** Wikimedia turns away whoever asks for much at once. */

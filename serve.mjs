@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
 const port = Number(process.argv[2] ?? 4173);
-const TYPES = { '.json': 'application/json', '.js': 'text/javascript' };
+const TYPES = { '.json': 'application/json', '.js': 'text/javascript', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg' };
 
 createServer(async (req, res) => {
   const headers = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*', 'Access-Control-Allow-Private-Network': 'true', 'Cache-Control': 'no-store' };
@@ -16,7 +16,7 @@ createServer(async (req, res) => {
   try {
     if (!type || !file.startsWith(root) || file.includes(`${sep}.`)) throw new Error('not served');
     const body = await readFile(file);
-    res.writeHead(200, { ...headers, 'Content-Type': `${type}; charset=utf-8` }).end(body);
+    res.writeHead(200, { ...headers, 'Content-Type': type.startsWith('image/') ? type : `${type}; charset=utf-8` }).end(body);
   } catch {
     res.writeHead(404, headers).end('Not found');
   }
