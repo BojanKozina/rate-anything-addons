@@ -18,7 +18,7 @@ for (const { id, path } of [...JSON.parse(await readFile(here('registry.json')))
     const r = await patient(u);
     if (!r.ok) throw Object.assign(new Error(`answered ${r.status}`), { status: r.status });
     const body = await r.json();
-    if (body.error?.code !== 'ratelimited' || again === 3) return body;
+    if (!/ratelimited|too-busy/.test(body.error?.code) || again === 3) return body;
     await new Promise(ok => setTimeout(ok, 15000)); // Wikipedia's way of saying 429
     return getJson(u, again + 1);
   };
@@ -37,7 +37,15 @@ for (const { id, path } of [...JSON.parse(await readFile(here('registry.json')))
     if (d.picture) await exists(d.picture);
     if (id === 'cars') await new Promise(ok => setTimeout(ok, 2500));
   }
+  if (id === 'yugioh') check((await own.open('38033121')).gallery.length > 1, 'a card opened by its number lost its other artworks');
   if (id === 'yugioh') check((await own.search(page.lists[0].rows[0].find)).length > 3, 'a pack is empty');
+  if (id === 'cars') {
+    // one whose generations are parts of its own page, and one where each has an article
+    const octavia = await own.open('2149354'), second = await own.open('2149354~second-generation');
+    check(octavia.lists[0]?.rows.length >= 4 && octavia.lists[0].rows.every(r => r.id && r.meta && r.picture && listed(r.picture)), 'the Octavia lost its generations');
+    check(second.facts.length > 5 && second.gallery.length > 2 && second.sections[0].text.length > 200, 'a generation is too empty');
+    check((await own.open('182188')).lists[0]?.rows.filter(r => /^\d+$/.test(r.id) && r.picture).length >= 8, 'the Golf lost its generations');
+  }
   if (id === 'bestiary') await drawings(own, getJson, doors);
   if (process.argv.includes('-v')) console.log(JSON.stringify(page, null, 1).slice(0, 3500));
 }
