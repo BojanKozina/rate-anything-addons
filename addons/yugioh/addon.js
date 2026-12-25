@@ -24,6 +24,15 @@ async function search(text) {
   }
 }
 
+/** The app draws the shine; it only has to know which kind. */
+const shine = rarity =>
+  /ghost/i.test(rarity) ? 'ghost'
+  : /gold/i.test(rarity) ? 'gold'
+  : /starlight|quarter century|collector|grand master|starfoil|shatterfoil|mosaic|parallel/i.test(rarity) ? 'rainbow'
+  : /secret|platinum/i.test(rarity) ? 'prism'
+  : /ultra|ultimate/i.test(rarity) ? 'gilded'
+  : /super/i.test(rarity) ? 'shimmer' : null;
+
 const price = (p, sign) => (Number(p) > 0 ? sign + p : '');
 
 async function open(id) {
@@ -52,7 +61,8 @@ async function open(id) {
     ],
     lists: [{
       title: 'Printed in',
-      rows: (c.card_sets ?? []).map(s => ({ title: s.set_name, meta: s.set_code, text: s.set_rarity, find: `Pack: ${s.set_name}` }))
+      versions: 'Own it',
+      rows: (c.card_sets ?? []).map(s => ({ title: s.set_name, meta: s.set_code, text: s.set_rarity, find: `Pack: ${s.set_name}`, shine: shine(s.set_rarity) }))
     }],
     gallery: c.card_images.length > 1 ? c.card_images.map((i, n) => ({ picture: i.image_url, caption: n ? `Alternative art ${n}` : 'Original art' })) : [],
     credit: 'From YGOPRODeck. Card pictures and text © Konami.'

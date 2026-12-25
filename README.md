@@ -32,6 +32,8 @@ The app does the rest: the pages, stars, statuses, notes, favourites, backup, an
 | `countBy` | | The label of one detail, such as `"Type"`. Its 3 most common values on the shelf are counted above it. |
 | `groups` | | Up to 60 pictures to browse by: `{ "name": "Ferrari", "picture": "https://…" }`. A click searches for the name, or for `find` when you add one. The picture has to come from your `hosts`. |
 | `backdrop` | | What moves behind the page, in your colour: `silk` (default), `waves`, `lines` or `rings`. |
+| `total` | | Adds up one detail over everything with one status: `{ "word": "Worth", "fact": "Price", "status": "Own it" }`. The detail has to start with a number, like `€1.50`. |
+| `art` | | For cards: where the art sits inside the picture, in percent, as `[left, top, width, height]`. Some shines keep to it. |
 | `credits` | | Where your data comes from. Most APIs require this. |
 | `privacy` | | What the websites you use, and you, get to see. |
 | `contact` | | An email address or an `https` link where people can reach you. Everyone can see it, so don't use a private address. |
@@ -65,6 +67,7 @@ rateAnything({ search, open });
 
 - Only `title` is needed in `open`, and only `id` and `title` in `search`. Leave out what you don't have.
 - A row of a list can have a `find`. Clicking it searches for that, so a card's pack can lead to every card in the pack.
+- A list whose rows are versions of the title, such as printings of a card, can say `versions: 'Own it'`, naming one of your statuses. Each row gets a "This is mine" button that sets it. A row can also have a `shine`: `shimmer`, `gilded`, `prism`, `rainbow`, `ghost` or `gold`, and the app puts that foil over the picture.
 - `search` can give back up to 500 results.
 - An `id` has to stay the same forever, and uses letters, numbers and `. _ : ~ -`, up to 100 of them.
 - Everything is plain text. HTML shows up as HTML.

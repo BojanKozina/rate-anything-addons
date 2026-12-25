@@ -10,6 +10,8 @@
   "word": ["card", "cards"],
   "starters": ["Dark Magician", "Blue-Eyes White Dragon", "Kuriboh", "Pot of Greed", "Exodia the Forbidden One"],
   "countBy": "Type",
+  "art": [12, 18.2, 76, 52.2],
+  "total": { "word": "Worth", "fact": "Cardmarket", "status": "Own it" },
   "backdrop": "rings",
   "groups": [
     {"name": "Blue-Eyes", "picture": "https://images.ygoprodeck.com/images/cards_cropped/89631139.jpg"},
