@@ -37,7 +37,7 @@
     {"name": "Volvo", "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/1969_P1800_S.jpg/500px-1969_P1800_S.jpg"},
     {"name": "Zastava", "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/1987_Yugo_GV_in_Burgundy%2C_front_right.jpg/500px-1987_Yugo_GV_in_Burgundy%2C_front_right.jpg"}
   ],
-  "credits": "Text and details come from Wikipedia, written by its contributors and shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Photos come from Wikimedia Commons; each car's page names the photographer and the licence.",
+  "credits": "Text and details come from Wikipedia, written by its contributors and shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Photos come from Wikimedia Commons; each car's page names the photographer and the licence.\n\nPS: A gift to my friend and colleague Ante (Zenga). Thank you for all the support and for being my friend.",
   "privacy": "Your searches go to Wikipedia, and photos load from Wikimedia. The author of this add-on receives nothing. Wikimedia's own policy: https://foundation.wikimedia.org/wiki/Policy:Privacy_policy",
   "contact": "https://github.com/BojanKozina/rate-anything-addons/issues"
 }
