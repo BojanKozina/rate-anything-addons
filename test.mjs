@@ -46,27 +46,22 @@ for (const { id, path } of [...JSON.parse(await readFile(here('registry.json')))
     check(second.facts.length > 5 && second.gallery.length > 2 && second.sections[0].text.length > 200, 'a generation is too empty');
     check((await own.open('182188')).lists[0]?.rows.filter(r => /^\d+$/.test(r.id) && r.picture).length >= 8, 'the Golf lost its generations');
   }
-  if (id === 'bestiary') await drawings(own, getJson, doors);
+  if (id === 'bestiary') await cards(own, getJson, doors);
   if (process.argv.includes('-v')) console.log(JSON.stringify(page, null, 1).slice(0, 3500));
 }
 process.exit(bad ? 1 : 0);
 
-/** Every drawing in the bestiary belongs to a real monster and still exists. */
-async function drawings(own, getJson, doors) {
-  const code = await readFile(here('addons/bestiary/addon.js'), 'utf8');
-  const named = [...code.matchAll(/^    "([a-z -]+)": "/gm)].flatMap(m => m[1].split(' '));
+/** Every monster is in one group, and shows that group's card. */
+async function cards(own, getJson, doors) {
   const real = (await getJson('https://www.dnd5eapi.co/api/2014/monsters')).results.map(m => m.index);
-  for (const n of named) check(real.includes(n) || real.includes(`adult-${n}`), `there is no monster ${n}`);
-  check(new Set(named).size === named.length, 'a monster has two drawings');
   const grouped = [];
-  for (const d of doors) grouped.push(...(await own.search(d.name)).map(h => h.id));
+  for (const d of doors) {
+    const inside = await own.search(d.name);
+    check(inside.every(h => h.picture === d.picture), `${d.name} shows another picture than its monsters`);
+    grouped.push(...inside.map(h => h.id));
+  }
   check(grouped.length === real.length && real.every(m => grouped.includes(m)), 'a monster is in no group, or in two');
-  // every monster's name has one of these letters
-  const hits = new Map();
-  for (const l of 'aeiouy') for (const h of await own.search(l)) hits.set(h.id, h.picture);
-  const urls = [...new Set([...hits.values()].filter(Boolean))];
-  for (const u of urls) await exists(u);
-  console.log('  drawings:', [...hits.values()].filter(Boolean).length, 'of', real.length, 'monsters,', urls.length, 'files');
+  console.log('  monsters:', real.length, 'in', doors.length, 'groups');
 }
 
 /** Wikimedia turns away whoever asks for much at once. */
@@ -79,6 +74,9 @@ async function patient(u, method = 'GET') {
 }
 
 async function exists(u) {
+  // our own are looked for in this folder, so that they can be tested before they are pushed
+  const ours = u.split('/BojanKozina/rate-anything-addons/main/')[1];
+  if (ours) return check(await readFile(here(ours)).then(b => b.length > 1000, () => false), `there is no ${ours}`);
   const r = await patient(u, 'HEAD');
   check(r.ok && r.headers.get('content-type')?.startsWith('image/'), `no picture at ${u} (${r.status})`);
   await new Promise(ok => setTimeout(ok, 150));
