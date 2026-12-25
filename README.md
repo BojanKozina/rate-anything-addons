@@ -64,6 +64,8 @@ rateAnything({ search, open });
 ```
 
 - Only `title` is needed in `open`, and only `id` and `title` in `search`. Leave out what you don't have.
+- A row of a list can have a `find`. Clicking it searches for that, so a card's pack can lead to every card in the pack.
+- `search` can give back up to 500 results.
 - An `id` has to stay the same forever, and uses letters, numbers and `. _ : ~ -`, up to 100 of them.
 - Everything is plain text. HTML shows up as HTML.
 - `getJson(address)` is `fetch` that gives back the JSON. When a website says no, the error has its `status`.

@@ -11,8 +11,10 @@ const hit = c => ({
 const cards = new Map();
 
 async function search(text) {
+  // what a click on a pack searches for
+  const pack = /^pack: *(.+)/i.exec(text)?.[1];
   try {
-    const { data } = await getJson(`${API}?fname=${encodeURIComponent(text)}&num=42&offset=0`);
+    const { data } = await getJson(pack ? `${API}?cardset=${encodeURIComponent(pack)}` : `${API}?fname=${encodeURIComponent(text)}&num=42&offset=0`);
     data.forEach(c => cards.set(String(c.id), c));
     const start = text.toLowerCase();
     return data.sort((a, b) => b.name.toLowerCase().startsWith(start) - a.name.toLowerCase().startsWith(start)).map(hit);
@@ -50,7 +52,7 @@ async function open(id) {
     ],
     lists: [{
       title: 'Printed in',
-      rows: (c.card_sets ?? []).map(s => ({ title: s.set_name, meta: s.set_code, text: s.set_rarity }))
+      rows: (c.card_sets ?? []).map(s => ({ title: s.set_name, meta: s.set_code, text: s.set_rarity, find: `Pack: ${s.set_name}` }))
     }],
     gallery: c.card_images.length > 1 ? c.card_images.map((i, n) => ({ picture: i.image_url, caption: n ? `Alternative art ${n}` : 'Original art' })) : [],
     credit: 'From YGOPRODeck. Card pictures and text © Konami.'

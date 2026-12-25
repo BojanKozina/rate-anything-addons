@@ -37,6 +37,7 @@ for (const { id, path } of [...JSON.parse(await readFile(here('registry.json')))
     if (d.picture) await exists(d.picture);
     if (id === 'cars') await new Promise(ok => setTimeout(ok, 2500));
   }
+  if (id === 'yugioh') check((await own.search(page.lists[0].rows[0].find)).length > 3, 'a pack is empty');
   if (id === 'bestiary') await drawings(own, getJson, doors);
   if (process.argv.includes('-v')) console.log(JSON.stringify(page, null, 1).slice(0, 3500));
 }
