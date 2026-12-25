@@ -35,8 +35,14 @@ const shine = rarity =>
 
 const price = (p, sign) => (Number(p) > 0 ? sign + p : '');
 
+/** Asked for by its number a card comes without its other artworks, so it is asked for again by name. */
+async function card(id) {
+  const c = (await getJson(`${API}?id=${encodeURIComponent(id)}`)).data[0];
+  return getJson(`${API}?name=${encodeURIComponent(c.name)}`).then(r => r.data[0], () => c);
+}
+
 async function open(id) {
-  const c = cards.get(id) ?? (await getJson(`${API}?id=${encodeURIComponent(id)}`)).data[0];
+  const c = cards.get(id) ?? await card(id);
   cards.set(id, c);
   const monster = c.atk !== undefined;
   const prices = c.card_prices?.[0] ?? {};
