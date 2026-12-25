@@ -20,4 +20,4 @@ createServer(async (req, res) => {
   } catch {
     res.writeHead(404, headers).end('Not found');
   }
-}).listen(port, '127.0.0.1', () => console.log(`Add-ons at http://localhost:${port}, for example http://localhost:${port}/addons/cars`));
+}).listen(port, '127.0.0.1', () => console.log(`Add-ons at http://localhost:${port}, for example http://localhost:${port}/starter`));

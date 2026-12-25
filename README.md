@@ -6,7 +6,12 @@ This repo holds the list the app reads (`registry.json`) and four add-ons of our
 
 ## Make one
 
-You need two files in a folder. Look at [`addons/bestiary`](addons/bestiary) for a short example with a search, and [`addons/board-games`](addons/board-games) for one without any code.
+Copy the [`starter`](starter) folder, get it running in the app ([Try it](#try-it)), and change it bit by bit until it is yours. It is two small files that search TV shows.
+
+- **Never programmed?** Copy [`addons/board-games`](addons/board-games) instead. It is one file of settings, and people type their titles in. It can't have a search or pictures.
+- **With a search** you need a little JavaScript and a website that gives out its data (an API). Search for "free API" and your subject.
+
+The app does the rest: the pages, stars, statuses, notes, favourites, backup, and the big numbers on a title's page.
 
 ### `addon.json`
 
@@ -22,6 +27,11 @@ You need two files in a folder. Look at [`addons/bestiary`](addons/bestiary) for
 | `hosts` | | The websites it uses, up to 8, like `"api.example.com"`. **The app blocks every other one**, for pictures too. Leave it out for an add-on without a script. |
 | `manual` | | `true` lets people type titles in by hand. |
 | `fields` | | Up to 6 details they can fill in for those. |
+| `word` | | What one title is called and what several are: `["car", "cars"]`. Without it the page says "title" and "titles". |
+| `starters` | | Up to 5 titles to begin with, offered on an empty shelf. A click searches for it, or opens the form when there is no search. |
+| `countBy` | | The label of one detail, such as `"Type"`. Its 3 most common values on the shelf are counted above it. |
+| `groups` | | Up to 60 pictures to browse by: `{ "name": "Ferrari", "picture": "https://…" }`. A click searches for the name, or for `find` when you add one. The picture has to come from your `hosts`. |
+| `backdrop` | | What moves behind the page, in your colour: `silk` (default), `waves`, `lines` or `rings`. |
 | `credits` | | Where your data comes from. Most APIs require this. |
 | `privacy` | | What the websites you use, and you, get to see. |
 | `contact` | | An `https` link where people can reach you. |
@@ -60,15 +70,24 @@ rateAnything({ search, open });
 - `fetch` works too. The website has to allow calls from other pages (CORS), or it needs a small server of yours in between.
 - The script runs alone in a locked worker: no page, no storage, no `import`, 20 seconds per answer. It never sees who the person is or what they rated.
 
+### Pictures
+
+- A picture is always a link, and its website has to be in `hosts`.
+- Most APIs give you picture links. For pictures of your own, such as the ones for `groups`, put them in your GitHub repo and add `raw.githubusercontent.com` to `hosts`. The link is `https://raw.githubusercontent.com/you/your-repo/main/pictures/fiat.jpg`.
+- The link has to lead straight to the picture: one that sends the app on to another address is refused.
+- About 600 pixels wide is plenty. Use only pictures you are allowed to use, and say whose they are in `credits`.
+
 ### An API that needs a secret key
 
 Everything in an add-on can be read by anyone, so a key can't go in it. Put a small server of your own in between (a free Cloudflare Worker will do), keep the key there, and list that server in `hosts`. To the app it is a website like any other. The same goes for a database of your own.
 
 ## Try it
 
-1. `node serve.mjs` in this folder, or any server that allows CORS.
+1. Install [Node.js](https://nodejs.org), download this repo (Code, Download ZIP), and run `node serve.mjs` in its folder. Any other server that allows CORS works too.
 2. In the app: Settings, Add-ons, turn on "I make add-ons".
-3. Load `http://localhost:4173/addons/your-addon`. After a change, press Reload on its page.
+3. Load `http://localhost:4173/starter`, or the folder yours is in. After a change, press Reload on its page.
+
+When a setting is wrong or misspelled, the app says which one as you load it. For everyone else it skips settings it doesn't know, so an older app still opens an add-on that uses newer ones.
 
 ## Share it
 

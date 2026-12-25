@@ -7,6 +7,10 @@
   "statuses": ["Want to play", "Played", "Own it"],
   "manual": true,
   "fields": ["Designer", "Players", "Playing time", "Year"],
+  "word": ["board game", "board games"],
+  "starters": ["Catan", "Ticket to Ride", "Carcassonne", "Pandemic", "Azul"],
+  "countBy": "Players",
+  "backdrop": "waves",
   "credits": "Nothing here comes from anywhere else: you type the games in yourself.",
   "privacy": "This add-on has no script and contacts no website.",
   "contact": "https://github.com/BojanKozina/rate-anything-addons/issues"

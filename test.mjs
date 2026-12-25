@@ -1,22 +1,26 @@
-// node test.mjs: asks the real websites, so it needs the internet.
+// node test.mjs, or node test.mjs cars for one of them: asks the real websites, so it needs the internet.
 import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
 const here = name => new URL(name, import.meta.url);
-const CASES = { bestiary: ['dragon', 'zzqx'], yugioh: ['dark magician', 'zzqx'], cars: ['golf', 'zzqx'] };
+const CASES = { bestiary: ['dragon', 'zzqx'], yugioh: ['dark magician', 'zzqx'], cars: ['golf', 'zzqx'], 'tv-shows': ['star', 'zzqxzz'] };
 let bad = 0;
 const check = (ok, what) => { if (!ok) { bad++; console.log('  FAILED:', what); } };
 
-for (const { id, path } of JSON.parse(await readFile(here('registry.json'))).addons) {
+for (const { id, path } of [...JSON.parse(await readFile(here('registry.json'))).addons, { id: 'tv-shows', path: 'starter' }]) {
+  if (process.argv[2] && !process.argv[2].startsWith('-') && process.argv[2] !== id) continue;
   const addon = JSON.parse(await readFile(here(`${path}/addon.json`)));
   check(addon.id === id, 'the id differs from the list');
   if (!addon.hosts?.length) { console.log(id, 'has no script'); continue; }
   let own;
   const listed = u => addon.hosts.includes(new URL(u).hostname);
-  const getJson = async u => {
+  const getJson = async (u, again = 0) => {
     check(listed(u), `calls ${u}, which is not in hosts`);
-    const r = await fetch(u, { headers: { 'User-Agent': 'rateanything-addons-test' } });
+    const r = await patient(u);
     if (!r.ok) throw Object.assign(new Error(`answered ${r.status}`), { status: r.status });
-    return r.json();
+    const body = await r.json();
+    if (body.error?.code !== 'ratelimited' || again === 3) return body;
+    await new Promise(ok => setTimeout(ok, 15000)); // Wikipedia's way of saying 429
+    return getJson(u, again + 1);
   };
   vm.runInNewContext(await readFile(here(`${path}/addon.js`), 'utf8'), { rateAnything: f => { own = f; }, getJson, URLSearchParams, Map, Promise });
   const [hits, none] = [await own.search(CASES[id][0]), await own.search(CASES[id][1])];
@@ -26,31 +30,47 @@ for (const { id, path } of JSON.parse(await readFile(here('registry.json'))).add
   check(page.title && page.facts.filter(f => f.value).length > 3, 'the page is too empty');
   check([page.picture, ...hits.map(h => h.picture)].filter(Boolean).every(listed), 'a picture is not from hosts');
   console.log(id, '-', hits.length, 'found, first:', page.title);
-  if (id === 'bestiary') await drawings(own, getJson);
+  const doors = addon.groups ?? [];
+  check(doors.every(d => !d.picture || listed(d.picture)), 'a group has a picture that is not from hosts');
+  for (const d of doors) {
+    check((await own.search(d.find ?? d.name)).length > 2, `${d.name} finds too little`);
+    if (d.picture) await exists(d.picture);
+    if (id === 'cars') await new Promise(ok => setTimeout(ok, 2500));
+  }
+  if (id === 'bestiary') await drawings(own, getJson, doors);
   if (process.argv.includes('-v')) console.log(JSON.stringify(page, null, 1).slice(0, 3500));
 }
 process.exit(bad ? 1 : 0);
 
 /** Every drawing in the bestiary belongs to a real monster and still exists. */
-async function drawings(own, getJson) {
+async function drawings(own, getJson, doors) {
   const code = await readFile(here('addons/bestiary/addon.js'), 'utf8');
   const named = [...code.matchAll(/^    "([a-z -]+)": "/gm)].flatMap(m => m[1].split(' '));
   const real = (await getJson('https://www.dnd5eapi.co/api/2014/monsters')).results.map(m => m.index);
   for (const n of named) check(real.includes(n) || real.includes(`adult-${n}`), `there is no monster ${n}`);
   check(new Set(named).size === named.length, 'a monster has two drawings');
+  const grouped = [];
+  for (const d of doors) grouped.push(...(await own.search(d.name)).map(h => h.id));
+  check(grouped.length === real.length && real.every(m => grouped.includes(m)), 'a monster is in no group, or in two');
   // every monster's name has one of these letters
   const hits = new Map();
   for (const l of 'aeiouy') for (const h of await own.search(l)) hits.set(h.id, h.picture);
   const urls = [...new Set([...hits.values()].filter(Boolean))];
-  for (const u of urls) {
-    let r;
-    for (let i = 0; i < 4; i++) {
-      r = await fetch(u, { method: 'HEAD', headers: { 'User-Agent': 'rateanything-addons-test' } });
-      if (r.status !== 429) break;
-      await new Promise(ok => setTimeout(ok, 1000 * Math.min(Number(r.headers.get('retry-after')) || 10, 60)));
-    }
-    check(r.ok && r.headers.get('content-type')?.startsWith('image/'), `no picture at ${u} (${r.status})`);
-    await new Promise(ok => setTimeout(ok, 150));
-  }
+  for (const u of urls) await exists(u);
   console.log('  drawings:', [...hits.values()].filter(Boolean).length, 'of', real.length, 'monsters,', urls.length, 'files');
+}
+
+/** Wikimedia turns away whoever asks for much at once. */
+async function patient(u, method = 'GET') {
+  for (let i = 0; ; i++) {
+    const r = await fetch(u, { method, headers: { 'User-Agent': 'rateanything-addons-test' } });
+    if (r.status !== 429 || i === 3) return r;
+    await new Promise(ok => setTimeout(ok, 1000 * Math.min(Number(r.headers.get('retry-after')) || 10, 60)));
+  }
+}
+
+async function exists(u) {
+  const r = await patient(u, 'HEAD');
+  check(r.ok && r.headers.get('content-type')?.startsWith('image/'), `no picture at ${u} (${r.status})`);
+  await new Promise(ok => setTimeout(ok, 150));
 }

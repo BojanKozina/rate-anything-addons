@@ -1,6 +1,10 @@
 const ask = params => getJson('https://en.wikipedia.org/w/api.php?' + new URLSearchParams({
   action: 'query', format: 'json', formatversion: '2', origin: '*', ...params
-}));
+})).then(r => {
+  // Wikipedia says "too busy" in an answer that otherwise looks fine
+  if (r.error) throw new Error(r.error.info ?? r.error.code);
+  return r;
+});
 const bare = address => address.split('?')[0];
 
 async function search(text) {

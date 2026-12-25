@@ -1,0 +1,24 @@
+{
+  "id": "tv-shows",
+  "name": "TV shows",
+  "about": "An example to copy: search TV shows and rate them.",
+  "icon": "tv",
+  "shape": "portrait",
+  "color": "#3c948b",
+  "backdrop": "waves",
+  "statuses": ["Want to watch", "Watching", "Finished", "Gave up"],
+  "hosts": ["api.tvmaze.com", "static.tvmaze.com"],
+  "word": ["show", "shows"],
+  "starters": ["Breaking Bad", "The Office", "Dark"],
+  "countBy": "Network",
+  "groups": [
+    { "name": "Star Trek", "picture": "https://static.tvmaze.com/uploads/images/medium_portrait/496/1242352.jpg" },
+    { "name": "Doctor Who", "picture": "https://static.tvmaze.com/uploads/images/medium_portrait/488/1220400.jpg" },
+    { "name": "Law & Order", "picture": "https://static.tvmaze.com/uploads/images/medium_portrait/644/1611219.jpg" },
+    { "name": "Marvel", "picture": "https://static.tvmaze.com/uploads/images/medium_portrait/171/429391.jpg" },
+    { "name": "CSI", "picture": "https://static.tvmaze.com/uploads/images/medium_portrait/501/1254955.jpg" },
+    { "name": "Batman", "picture": "https://static.tvmaze.com/uploads/images/medium_portrait/80/202273.jpg" }
+  ],
+  "credits": "Show information and pictures come from TVmaze (tvmaze.com), shared under CC BY-SA 4.0.",
+  "privacy": "Your searches go to TVmaze, and pictures load from there. The author of this add-on receives nothing."
+}
